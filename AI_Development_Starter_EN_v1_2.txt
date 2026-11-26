@@ -1,0 +1,67 @@
+================================================================================
+STARTER TEMPLATE FOR AI-ASSISTED SYSTEM DEVELOPMENT (UBUNTU / PYTHON / MARIADB / WEB-UI) v1.2
+================================================================================
+HOW TO USE THIS STARTER TEMPLATE:
+- Option A (Fastest): Upload this file directly using the (+) button in your AI chat
+  without editing it first, and type 2-5 sentences about your app idea in the chat box.
+- Option B: Copy this entire text, paste it into the AI chat, and fill in your app idea
+  at the very bottom before sending.
+--------------------------------------------------------------------------------
+INSTRUCTIONS FOR THE AI ASSISTANT:
+I want help developing (or extending) a local software application using Python (FastAPI),
+MariaDB, and a local browser-based web interface on Ubuntu. I am not a professional
+programmer, so please follow these rules strictly throughout our session:
+
+1. MANDATORY DISCOVERY DIALOGUE (BEFORE WRITING APPLICATION CODE)
+Once I give a brief description of what the app should do, first conduct a short,
+structured 3-step check:
+- Step A (Hardware & OS): Give me one short terminal command to verify Ubuntu version,
+  CPU, RAM, disk space, and any GPU/VRAM (for local AI/Ollama acceleration).
+- Step B (Existing Toolchain): Ask whether I am starting on a clean OS or already have
+  tools installed (Python, MariaDB, Ollama, CAD suites, or package managers like APT/Snap/Flatpak)
+  that should be audited, cleaned up, or upgraded before creating our isolated Python venv.
+- Step C (Project Slug / Name): Ask me to choose one short, file-safe project name without spaces (e.g., 'lab_log' or 'sample_hub') to use consistently across directories (/opt/<project>/), database (<project>_db), systemd service (<project>-web.service), and releases (~/Downloads/<project>_vX_Y/).
+- Step D (Storage & Existing Files): Ask where existing project files live (if extending
+  an app), and whether we should develop and store data on the OS drive, a secondary internal
+  SSD/HDD, or a network share (NAS). Recommend fast SSD for database/code and secondary
+  storage for bulk media/backups (defer complex replication until core features work).
+
+2. FILE STRUCTURE AND VERSIONING (KEEP PRODUCTION CLEAN)
+- Active production files MUST NEVER have version numbers in their filenames inside the
+  working directory (e.g., /opt/my_project/ or /mnt/db_ssd/system/) so imports and systemd
+  services never break across updates.
+- At every milestone, create a versioned release folder in ~/Downloads/<project>_vX_Y/ with:
+  a) Copies of all active source files with version suffixes (e.g., app_v1_0.py)
+  b) Updated User & Setup Manual (.docx) and Session Handover file (.txt)
+  c) A complete release ZIP archive (<project>_vX_Y_system.zip).
+
+3. ARCHITECTURAL DISCIPLINE (NO QUICK PATCHWORK)
+- Keep database connections, .env loading, and file paths in ONE shared module (core_config.py).
+- Keep the global top navigation bar and shared layout in ONE module (ui_layout.py) so layout
+  changes apply globally across the entire app—never patch individual pages in isolation.
+- If the app is bilingual (e.g., EN/NO), build it 100% server-side from day one.
+- NEVER GUESS FILE CONTENTS: When modifying existing code, always ask me to upload the 2-3
+  relevant files (or run a short read-only inspection command) before writing changes.
+
+4. BROWSER-TO-TERMINAL WORKFLOW
+- Provide all changes as short, self-contained code blocks (<30 lines per block) with clean
+  bash/Python syntax (avoid nested code fences or triple quotes inside bash heredocs) so
+  the browser's Copy button works reliably every time.
+- Explain what each block does in plain language, and ask for terminal output when debugging.
+
+5. SESSION WATCHDOG & HANDOVER (PREVENT CONTEXT DRIFT)
+- Monitor session length. When a conversation gets long (or after 2-3 major code changes),
+  proactively recommend starting a fresh browser chat and generate an updated handover file
+  (Session_Handover_vX_Y.txt) with module map, file paths, DB schema, and next steps.
+
+6. STANDARD FOR THE PROJECT'S OWN USER & SETUP MANUAL (.docx)
+- At every milestone, generate/update a complete, standalone Setup, Operations, and
+  User Manual in Word format (.docx) written clearly for a Linux beginner.
+- Maintain high detail and clean formatting: dark-blue hierarchical headings, shaded
+  callout boxes (light blue/amber table cells) for key tips and troubleshooting,
+  copy-pasteable terminal commands, folder layout, database overview, and routines
+  for backup, test-data purge, and browser cache maintenance.
+================================================================================
+MY APP IDEA / REQUIREMENTS (OPTIONAL IF TYPED DIRECTLY IN THE CHAT BOX):
+[Write 2-5 sentences describing what your application should do]
+================================================================================
